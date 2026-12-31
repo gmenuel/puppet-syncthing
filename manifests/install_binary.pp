@@ -5,12 +5,12 @@ define syncthing::install_binary
   $user,
   $group,
 ) {
-  $kernel = downcase($::kernel) ? {
+  $kernel = downcase($facts['kernel']) ? {
     'linux' => 'linux',
     default => 'linux',
   }
   # $facts['os']['architecture']
-  $architecture = downcase($::architecture) ? {
+  $architecture = downcase($facts['os']['architecture']) ? {
     'amd64'  => 'amd64',
     'x86_64' => 'amd64',
     'x86'    => '386',
@@ -26,7 +26,7 @@ define syncthing::install_binary
 
   exec { "create binary folder for ${name}":
     command => "mkdir -p \"${path}\"",
-    path    => $::path,
+    path    => $facts['path'],
     user    => $user,
     creates => $path,
   }
@@ -41,7 +41,7 @@ define syncthing::install_binary
   if length($download_url) > 0 {
     exec { "download and unpack syncthing for ${name}":
       cwd     => $path,
-      path    => $::path,
+      path    => $facts['path'],
       user    => $user,
       command => "wget -O - ${download_url} | tar xzf - --strip-components=1",
       creates => "${path}/syncthing",

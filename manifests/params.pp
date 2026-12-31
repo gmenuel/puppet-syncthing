@@ -15,10 +15,10 @@ class syncthing::params {
 
   # Determine service provider to manage files for
   # Perhaps we can make use of the service_provider fact?
-  if ($::service_provider) {
-    if ($::service_provider == 'systemd') {
+  if ($facts['service_provider']) {
+    if ($facts['service_provider'] == 'systemd') {
       $service_type = 'systemd'
-    } elsif ($::service_provider == 'upstart') {
+    } elsif ($facts['service_provider'] == 'upstart') {
       $service_type = 'initd'
     }
   }
@@ -26,14 +26,14 @@ class syncthing::params {
   # No service_provider fact or no useful answer (https://tickets.puppetlabs.com/browse/PUP-6065)
   # Guess.
   if (!$service_type) {
-    if ($::operatingsystem == 'Ubuntu') {
-      if ($::lsbmajdistrelease + 0 >= 15) {
+    if ($facts['os']['name'] == 'Ubuntu') {
+      if ($facts['os']['distro']['release']['major'] + 0 >= 15) {
         $service_type = 'systemd'
       } else {
         $service_type = 'initd'
       }
-    } elsif ($::operatingsystem == 'Debian') {
-      if ($::lsbmajdistrelease + 0 >= 8) {
+    } elsif ($facts['os']['name'] == 'Debian') {
+      if ($facts['os']['distro']['release']['major'] + 0 >= 8) {
         $service_type = 'systemd'
       } else {
         $service_type = 'initd'

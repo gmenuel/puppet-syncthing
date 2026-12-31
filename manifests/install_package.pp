@@ -1,6 +1,6 @@
 class syncthing::install_package {
   package { $::syncthing::package_name:
-    ensure  => $::syncthing::package_version,
+    ensure => $::syncthing::package_version,
   }
 
   Package[$::syncthing::package_name]

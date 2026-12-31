@@ -1,6 +1,6 @@
 class syncthing::repo {
   if $::syncthing::manage_repo {
-    case $::osfamily {
+    case $facts['os']['family'] {
       'Debian': {
           ::apt::source { 'syncthing':
             location => 'http://apt.syncthing.net',
@@ -19,7 +19,7 @@ class syncthing::repo {
           }
       }
       default: {
-          fail "Unsupported OS family: ${::osfamily}"
+          fail "Unsupported OS family: ${facts['os']['family']}"
       }
     }
   }

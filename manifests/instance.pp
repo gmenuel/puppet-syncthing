@@ -101,7 +101,7 @@ define syncthing::instance
     if $create_home_path {
       exec { "create syncthing instance ${name} home path":
         command  => "sudo -u ${daemon_uid} mkdir -p \"${home_path}\"",
-        path     => $::path,
+        path     => $facts['path'],
         creates  => $home_path,
         provider => shell,
 
@@ -112,7 +112,7 @@ define syncthing::instance
       }
 
       exec { "create syncthing instance ${home_path}":
-        path        => $::path,
+        path        => $facts['path'],
         command     => "${syncthing::binpath} -generate \"${home_path}\"",
         environment => [ 'STNODEFAULTFOLDER=1', 'HOME=$HOME' ],
         user        => $daemon_uid,
