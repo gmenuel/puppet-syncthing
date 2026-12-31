@@ -308,8 +308,8 @@ start_syncthing () {
     --make-pidfile ${CREDENTIALS:+--chuid ${CREDENTIALS}} \
     --background ${UMASK:+--umask ${UMASK}} \
     --exec $DAEMON \
-    -- -home="${HOME_PATH}" \
-#       -logfile="${HOME_PATH}/syncthing.log" \
+    -- --home="${HOME_PATH}" \
+#       --logfile="${HOME_PATH}/syncthing.log" \
        $DAEMON_ARGS  || STATUS=1
 
   if [ "$STATUS" != 0 ]; then

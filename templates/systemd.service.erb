@@ -6,7 +6,7 @@ Wants=syncthing-inotify@.service
 
 [Service]
 User=<%= @daemon_uid %>
-ExecStart=<%= @daemon %> -no-browser -no-restart -logflags=0 -home="<%= @home_path %>"
+ExecStart=<%= @daemon %> --no-browser --no-restart --logflags=0 --home="<%= @home_path %>"
 Restart=always
 SuccessExitStatus=3 4
 RestartForceExitStatus=3 4
